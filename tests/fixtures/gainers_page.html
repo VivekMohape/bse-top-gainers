@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  Reconstruction of the BSE gainers page for offline use. The column headers, timestamp format and
+  prices are those BSE published for 18 Dec 2026, 16:00. The markup is a stand-in: nested layout
+  table, a decoy table, a hidden losers table, and rows that arrive in batches after load, as an Angular view fills in.
+-->
+<html>
+<head><meta charset="utf-8"><title>BSE India</title></head>
+<body>
+<table id="layout"><tr><td>
+  <table id="ticker"><tr><th>Security</th><th>LTP</th><th>% Chg</th></tr>
+    <tr><td>SENSEX</td><td>1.00</td><td>-0.50</td></tr></table>
+  <p>As on 18 Dec 2026 | 16:00</p>
+  <table style="display:none"><tr><th>Security Code</th><th>Security Name</th><th>Group</th><th>LTP</th><th>Chg</th><th>% Chg</th></tr>
+    <tr><td>500001</td><td>HIDDENLOSER</td><td>A</td><td>90.00</td><td>-10.00</td><td>-10.00</td></tr></table>
+  <table id="gainers">
+    <thead><tr><th>Security Code</th><th>Security Name</th><th>Group</th><th>LTP</th><th>Chg</th><th>% Chg</th></tr></thead>
+    <tbody><tr><td>{{gl.scrip_cd}}</td><td>{{gl.scripname}}</td><td>{{gl.scrip_grp}}</td><td>{{gl.ltradert|number:2}}</td><td>{{gl.change_val|number:2}}</td><td>{{gl.change_percent|number:2}}</td></tr></tbody>
+  </table>
+  <p style="display:none">No Record Found</p>
+</td></tr></table>
+<script>
+const rows = [
+  ["532902", "CCCL", "B", "10.50", "1.75", "+20.00"],
+  ["541302", "DHRUV", "B", "21.36", "3.56", "+20.00"],
+  ["540270", "RAIDEEPIND", "X", "20.52", "3.42", "+20.00"],
+  ["544641", "KVTOYS", "M", "262.90", "43.80", "+19.99"],
+  ["534623", "JUPITERIN", "X", "39.67", "6.61", "+19.99"],
+  ["544242", "TRAVELS", "M", "7.85", "1.19", "+17.87"],
+  ["544461", "EUROBOND", "B", "136.90", "18.35", "+15.48"],
+  ["517411", "SHYAMTEL", "B", "11.69", "1.56", "+15.40"],
+  ["543328", "KRSNAA", "B", "582.55", "76.45", "+15.11"],
+  ["544143", "ROYAL", "M", "64.99", "7.96", "+13.96"],
+  ["544823", "DEVSON", "M", "401.15", "47.25", "+13.35"],
+  ["541005", "KANCOTEA", "B", "59.99", "6.97", "+13.15"],
+  ["533540", "TREEHOUSE", "B", "7.15", "0.77", "+12.07"],
+];
+const body = document.querySelector("#gainers tbody");
+const add = (batch) => batch.forEach((row) => {
+  const tr = document.createElement("tr");
+  row.forEach((value) => { const td = document.createElement("td"); td.textContent = value; tr.append(td); });
+  body.append(tr);
+});
+setTimeout(() => { body.replaceChildren(); add(rows.slice(0, 5)); }, 400);
+setTimeout(() => add(rows.slice(5)), 800);
+</script>
+</body>
+</html>
